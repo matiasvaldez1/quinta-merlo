@@ -50,6 +50,24 @@ main{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"cover co
 .walk select{font-size:12px;padding:5px 1px}
 }
 @media(max-width:355px){.walk label{font-size:14px}.walk select{max-width:58px}}
+
+@keyframes revealMedia{
+ from{opacity:0}
+ 28%{opacity:.16}
+ to{opacity:1}
+}
+@keyframes revealText{
+ from{opacity:0;transform:translateY(10px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@keyframes settleImage{from{transform:scale(1.055)}to{transform:scale(1)}}
+@media screen and (prefers-reduced-motion:no-preference){
+ .waiting{opacity:0}
+ .revealing{animation:revealText 1s cubic-bezier(.32,.05,.25,1) var(--delay) backwards}
+ .revealing:is(.tile div,.frame,iframe){animation:revealMedia 1.45s ease-in-out var(--delay) backwards}
+ .revealing img{animation:settleImage 1.8s ease-out var(--delay) backwards}
+ .tile:focus-visible .waiting,.waiting:focus-within{opacity:1}
+}
 </style>
 <header><a href="#album" aria-label="Volver al álbum"><svg viewBox="0 0 70 48" width="66" height="46" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><circle cx="46" cy="10" r="5"/><path d="M17 24 33 11l17 13M22 21v12h23V21M30 33V23h6v10M11 33V20m0-14C7 12 2 28 11 28S15 12 11 6Zm46 27V21m0-9c-5 9-7 17 0 17s5-8 0-17ZM5 33h58M9 38q6-3 12 0t12 0 12 0 12 0M18 43q6-3 12 0t12 0 12 0"/></svg></a>
 <nav><a href="#precios">Precios</a><a href="#reglas">Reglas</a><a href="#mapa">Dónde queda</a></nav></header>
@@ -116,21 +134,39 @@ new IntersectionObserver(([entry])=>{
   walk.pause()
  }
 },{threshold:[0,.42],rootMargin:'-66px 0px 0px'}).observe(walk)
-const observer=new IntersectionObserver(entries=>{
- let delay=0
+const revealTargets=document.querySelectorAll('.tile div,.tile span,.frame,.walk label,section h2,section p,section li,section .cta,section iframe')
+const revealObserver=new IntersectionObserver(entries=>{
+ const groups=new Map()
  for(const entry of entries){
-  if(!entry.isIntersecting)continue
   const el=entry.target
-  observer.unobserve(el)
-  el.style.removeProperty("opacity")
-  if(reduced.matches)continue
-  el.animate([{opacity:0},{opacity:1}],{duration:850,delay,fill:'backwards',easing:'ease-out'})
-  const image=el.querySelector('img')
-  if(image)image.animate([{transform:'scale(1.035)'},{transform:'scale(1)'}],{duration:1200,delay,easing:'ease-out'})
-  delay+=100
+  if(!entry.isIntersecting)continue
+  if(entry.intersectionRatio<.18||!el.classList.contains('waiting'))continue
+  const group=el.closest('section')||el.closest('main')
+  const delay=groups.get(group)||0
+  el.style.setProperty('--delay',delay+'ms')
+  el.classList.replace('waiting','revealing')
+  groups.set(group,Math.min(550,delay+110))
  }
-},{rootMargin:'0px 0px -3% 0px'})
-document.querySelectorAll('.tile,.walk,section').forEach(el=>{if(!reduced.matches)el.style.opacity='0';observer.observe(el)})
+},{threshold:[0,.18],rootMargin:'-36px 0px -36px 0px'})
+// Rearm only after the element is completely off screen.
+const exitObserver=new IntersectionObserver(entries=>{
+ for(const entry of entries){
+  if(!entry.isIntersecting)entry.target.classList.replace('revealing','waiting')
+ }
+})
+function setupReveals(){
+ revealObserver.disconnect()
+ exitObserver.disconnect()
+ for(const el of revealTargets){
+  el.classList.remove('revealing','waiting')
+  if(reduced.matches)continue
+  el.classList.add('waiting')
+  revealObserver.observe(el)
+  exitObserver.observe(el)
+ }
+}
+setupReveals()
+reduced.addEventListener('change',setupReveals)
 let pos=0,scale=1,x=0,y=0,photo,closing=false
 function paint(s,tx,ty,animate=false){
  if(!photo)return
