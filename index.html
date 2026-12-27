@@ -9,27 +9,37 @@ dialog{background:#151a14;color:#faf8f0;border:0;padding:0;margin:0;max-width:no
 @media(max-width:760px){header{padding:10px 4%}nav{font-size:13px;gap:4.5vw}svg{width:49px}main{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 9px;padding:0 4%}.tile{font-size:17px}.tile b{bottom:8px;left:8px}section{display:block;padding:40px 6%}.price{font-size:23px}iframe{margin-top:25px}dialog span{font-size:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 ul{padding-left:1.2em}li{margin-bottom:12px}section h2{font-size:clamp(29px,3vw,48px);line-height:1.15;text-wrap:balance}#precios h2{font-size:clamp(25px,2.6vw,43px)}
-.walk{grid-column:2;grid-row:1;min-width:0}
-.walk video{display:block;width:100%;height:min(48vw,calc(100svh - 158px),850px);object-fit:contain;background:#192018}
-.walk video:fullscreen{height:100%;background:black}
-.walk label{display:flex;align-items:center;justify-content:space-between;margin:10px 0;font:21px Georgia}
-.walk select{color:inherit;background:transparent;border:1px solid #33432f55;border-radius:24px;padding:6px 10px;font:14px Arial;cursor:pointer}
+
+.walk{grid-column:2;grid-row:1/span 2;align-self:stretch;display:flex;flex-direction:column;min-width:0}
+.frame{flex:1;position:relative;background:#192018}
+.walk video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.walk video:fullscreen{object-fit:contain;background:black}
+#expand{position:absolute;right:9px;top:9px;background:#17231699;color:white;border-radius:50%;padding:9px}
+#expand svg{width:17px;height:17px}
+.walk label,.tile span{height:36px;display:flex;align-items:center;justify-content:space-between;margin:5px 0 0;font:21px Georgia}
+.walk select{color:inherit;background:transparent;border:1px solid #33432f55;border-radius:24px;padding:5px 6px;font:14px Arial;cursor:pointer}
+.tile:nth-child(2),.tile:nth-child(3){grid-column:1}
+.tile:nth-child(2) div,.tile:nth-child(3) div{aspect-ratio:1.16}
+.tile:nth-child(3) img{object-position:50% 52%}
 @media(min-width:761px){
-main{grid-template-columns:1fr min(22.19vw,calc((100svh - 158px)*.46226),393px) 1fr}
-.tile:nth-child(2) div,.tile:nth-child(3) div{height:min(48vw,calc(100svh - 158px),850px);aspect-ratio:auto}
-.tile:nth-child(2) img{object-position:43% center}
-.tile:nth-child(n+4) div{height:min(34vw,525px);aspect-ratio:auto}
+main{grid-template-columns:repeat(6,minmax(0,1fr));max-width:1360px}
+.walk{grid-column:5/span 2}
+.tile{grid-column:span 2}
+.tile:nth-child(2),.tile:nth-child(3){grid-column:1/span 4}
+.tile:nth-child(2) div,.tile:nth-child(3) div{aspect-ratio:2.12}
 }
 @media(max-width:760px){
-.walk{grid-column:1/-1}.walk video{height:min(199vw,calc(100svh - 146px));width:auto;max-width:100%;margin:auto;aspect-ratio:392/848}
-.walk label{font-size:18px;margin:8px 0}.walk video:fullscreen{width:100%;height:100%}
+.walk label,.tile span{font-size:clamp(15px,4.2vw,18px);height:34px}
+.walk select{font-size:12px;padding:5px 1px}
 }
+@media(max-width:355px){.walk label{font-size:14px}.walk select{max-width:58px}}
 </style>
 <header><a href="#album" aria-label="Volver al álbum"><svg viewBox="0 0 70 48" width="66" height="46" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><circle cx="46" cy="10" r="5"/><path d="M17 24 33 11l17 13M22 21v12h23V21M30 33V23h6v10M11 33V20m0-14C7 12 2 28 11 28S15 12 11 6Zm46 27V21m0-9c-5 9-7 17 0 17s5-8 0-17ZM5 33h58M9 38q6-3 12 0t12 0 12 0 12 0M18 43q6-3 12 0t12 0 12 0"/></svg></a>
 <nav><a href="#precios">Precios</a><a href="#reglas">Reglas</a><a href="#mapa">Dónde queda</a></nav></header>
 <main id="album" aria-label="Álbum de la quinta">
 <div class="walk">
-<video id="walk" muted playsinline controls preload="metadata" poster="media/63.jpg" src="media/recorrido.mp4" aria-label="Recorrido por la quinta"></video>
+<div class="frame"><video id="walk" muted playsinline controls preload="metadata" poster="media/63.jpg" src="media/recorrido.mp4" aria-label="Recorrido por la quinta"></video>
+<button id="expand" aria-label="Ampliar recorrido"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg></button></div>
 <label>Recorrido<select id="speed" aria-label="Velocidad del recorrido"><option value="1">1×</option><option value="1.5" selected>1,5×</option><option value="1.75">1,75×</option></select></label>
 </div></main>
 <section id="precios" class="tint"><h2>🏡 ALQUILER DE QUINTA – INFO Y TARIFAS</h2><div>
@@ -61,6 +71,13 @@ $('main').insertAdjacentHTML('beforeend',order.map((i,j)=>'<button class="tile" 
 const walk=$('#walk'),speed=$('#speed')
 function changeSpeed(){
  walk.defaultPlaybackRate=walk.playbackRate=Number(speed.value)
+}
+$('#expand').onclick=async()=>{
+ try{
+  if(walk.requestFullscreen)await walk.requestFullscreen()
+  else if(walk.webkitEnterFullscreen)walk.webkitEnterFullscreen()
+  else throw Error()
+ }catch{walk.controls=true;walk.play().catch(()=>{})}
 }
 speed.onchange=changeSpeed
 changeSpeed()
