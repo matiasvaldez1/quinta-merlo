@@ -10,7 +10,7 @@ dialog{background:#151a14;color:#faf8f0;border:0;padding:0;margin:0;max-width:no
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 ul{padding-left:1.2em}li{margin-bottom:12px}section h2{font-size:clamp(29px,3vw,48px);line-height:1.15;text-wrap:balance}#precios h2{font-size:clamp(25px,2.6vw,43px)}
 
-.walk{grid-column:2;grid-row:1/span 2;align-self:stretch;display:flex;flex-direction:column;min-width:0}
+.walk{grid-area:walk;align-self:stretch;display:flex;flex-direction:column;min-width:0}
 .frame{flex:1;position:relative;background:#192018}
 .walk video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .walk video:fullscreen{object-fit:contain;background:black}
@@ -18,17 +18,34 @@ ul{padding-left:1.2em}li{margin-bottom:12px}section h2{font-size:clamp(29px,3vw,
 #expand svg{width:17px;height:17px}
 .walk label,.tile span{height:36px;display:flex;align-items:center;justify-content:space-between;margin:5px 0 0;font:21px Georgia}
 .walk select{color:inherit;background:transparent;border:1px solid #33432f55;border-radius:24px;padding:5px 6px;font:14px Arial;cursor:pointer}
-.tile:nth-child(2),.tile:nth-child(3){grid-column:1}
-.tile:nth-child(2) div,.tile:nth-child(3) div{aspect-ratio:1.16}
-.tile:nth-child(3) img{object-position:50% 52%}
-@media(min-width:761px){
-main{grid-template-columns:repeat(6,minmax(0,1fr));max-width:1360px}
-.walk{grid-column:5/span 2}
-.tile{grid-column:span 2}
-.tile:nth-child(2),.tile:nth-child(3){grid-column:1/span 4}
-.tile:nth-child(2) div,.tile:nth-child(3) div{aspect-ratio:2.12}
-}
+
+main{max-width:1360px}
+.tile{min-width:0}
+.cover{grid-area:cover}.gallery{grid-area:gallery}.grill{grid-area:grill}
+.water{grid-area:water;align-self:stretch;display:flex;flex-direction:column}
+.park{grid-area:park}.gate{grid-area:gate}.cold{grid-area:cold}.bath{grid-area:bath}
+.tile div{aspect-ratio:2.12}
+.cover div{aspect-ratio:2.18}
+.water div{aspect-ratio:auto;flex:1;width:100%}
+.water img{position:absolute;inset:0}
+.park img{object-position:50% 42%}
+.gate img{object-position:50% 49%}
+.cold div,.bath div{aspect-ratio:1.4}
+.cold,.bath{grid-row:6}
+main{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-areas:
+"cover cover cover cover cover cover"
+"gallery gallery gallery gallery walk walk"
+"grill grill grill grill walk walk"
+"water water park park park park"
+"water water gate gate gate gate"
+"cold cold cold bath bath bath"}
+.tile span,.walk label{transition:opacity .4s}.grill img{object-position:50% 44%}
+@media(hover:hover){.tile:hover span{opacity:.68}}
 @media(max-width:760px){
+main{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"cover cover" "gallery walk" "grill walk" "water park" "water gate" "cold bath"}
+.tile:not(.water) div{aspect-ratio:1.16}
+.tile.cover div{aspect-ratio:1.64}
+.tile.cold div,.tile.bath div{aspect-ratio:4/5}
 .walk label,.tile span{font-size:clamp(15px,4.2vw,18px);height:34px}
 .walk select{font-size:12px;padding:5px 1px}
 }
@@ -65,9 +82,10 @@ main{grid-template-columns:repeat(6,minmax(0,1fr));max-width:1360px}
 <script>
 const files={"63": "media/63.jpg", "77": "media/77.jpg", "6509": "media/6509.jpg", "8cf0": "media/8cf0.jpg", "9c60": "media/9c60.jpg", "agua": "media/agua.jpg", "aguaVideo": "media/aguaVideo.mp4", "c1af": "media/c1af.jpg", "dbaa": "media/dbaa.jpg", "tourVideo": "media/tourVideo.mp4"}, $=q=>document.querySelector(q),items=[['8cf0','La pileta'],['63','La galería y el parque','tour'],['dbaa','La galería techada'],['77','La parrilla'],['agua','La playa húmeda','agua'],['c1af','Las heladeras'],['6509','Los baños'],['9c60','La entrada']],img=i=>'<img src="'+files[items[i][0]]+'" alt="'+items[i][1]+'">',dlg=$('dialog')
 
-const order=[0,2,1,3,4,5,6,7], stage=$('article'), zoom=$('#zoom'), reduced=matchMedia('(prefers-reduced-motion:reduce)')
+const areas=['cover','gallery','grill','water','park','gate','cold','bath'],order=[0,2,3,4,1,7,5,6], stage=$('article'), zoom=$('#zoom'), reduced=matchMedia('(prefers-reduced-motion:reduce)')
 const motion=(el,frames,d=420)=>el.animate(frames,{duration:reduced.matches?0:d,easing:'cubic-bezier(.22,.68,.24,1)'})
-$('main').insertAdjacentHTML('beforeend',order.map((i,j)=>'<button class="tile" onclick="show('+j+')"><div>'+img(i)+(items[i][2]?'<b>▶ &nbsp;'+(i===1?9:7)+' s</b>':'')+'</div>'+'<span>'+items[i][1]+'</span>'+'</button>').join(''))
+$('main').insertAdjacentHTML('beforeend',order.map((i,j)=>'<button class="tile '+areas[j]+'" onclick="show('+j+')"><div>'+img(i)+(items[i][2]?'<b>▶ &nbsp;'+(i===1?9:7)+' s</b>':'')+'</div>'+'<span>'+items[i][1]+'</span>'+'</button>').join(''))
+$('main').prepend($('.cover'))
 const walk=$('#walk'),speed=$('#speed')
 function changeSpeed(){
  walk.defaultPlaybackRate=walk.playbackRate=Number(speed.value)
@@ -86,14 +104,33 @@ walk.onratechange=()=>{
  if(!Array.from(speed.options).some(o=>o.value===rate))speed.add(new Option(rate.replace('.',',')+'×',rate))
  speed.value=rate
 }
-if(!reduced.matches)walk.play().catch(()=>{})
+
+let resume=true
 new IntersectionObserver(([entry])=>{
- if(!entry.isIntersecting&&!document.fullscreenElement&&!walk.webkitDisplayingFullscreen)walk.pause()
-}).observe(walk)
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
- if(e.isIntersecting){motion(e.target,[{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],650);observer.unobserve(e.target)}
-}))
-document.querySelectorAll('.tile,section').forEach(el=>observer.observe(el))
+ if(document.fullscreenElement||walk.webkitDisplayingFullscreen)return
+ if(entry.intersectionRatio>=.42&&resume&&!reduced.matches&&!dlg.open){
+  resume=false
+  walk.play().catch(()=>{})
+ }else if(!entry.isIntersecting&&!walk.paused){
+  resume=true
+  walk.pause()
+ }
+},{threshold:[0,.42],rootMargin:'-66px 0px 0px'}).observe(walk)
+const observer=new IntersectionObserver(entries=>{
+ let delay=0
+ for(const entry of entries){
+  if(!entry.isIntersecting)continue
+  const el=entry.target
+  observer.unobserve(el)
+  el.style.removeProperty("opacity")
+  if(reduced.matches)continue
+  el.animate([{opacity:0},{opacity:1}],{duration:850,delay,fill:'backwards',easing:'ease-out'})
+  const image=el.querySelector('img')
+  if(image)image.animate([{transform:'scale(1.035)'},{transform:'scale(1)'}],{duration:1200,delay,easing:'ease-out'})
+  delay+=100
+ }
+},{rootMargin:'0px 0px -3% 0px'})
+document.querySelectorAll('.tile,.walk,section').forEach(el=>{if(!reduced.matches)el.style.opacity='0';observer.observe(el)})
 let pos=0,scale=1,x=0,y=0,photo,closing=false
 function paint(s,tx,ty,animate=false){
  if(!photo)return
@@ -146,11 +183,19 @@ function show(j){
  const i=order[pos],[f,title,v]=items[i],opening=!dlg.open
  $('#name').textContent=title;$('footer small').textContent='0'+(pos+1)+' / 08'
  zoom.hidden=!!v
+ const previous=stage.lastElementChild
+ if(previous?.tagName==='VIDEO'){previous.autoplay=false;previous.pause()}
  stage.innerHTML=v?'<video muted autoplay controls playsinline src="'+files[v+'Video']+'"></video>':img(i)
  if(opening){dlg.showModal();motion(dlg,[{opacity:0},{opacity:1}],300)}
  photo=stage.querySelector('img')
  if(photo){photo.draggable=false;gestures(photo);paint(1,0,0)}
- motion(stage.firstChild,[{opacity:0,transform:'scale(.96)'},{opacity:1,transform:'none'}])
+ const current=stage.firstChild
+ if(previous&&!reduced.matches){
+  stage.prepend(previous);previous.setAttribute('aria-hidden','true')
+  previous.style.pointerEvents='none'
+  motion(previous,[{opacity:1},{opacity:0}],320).finished.then(()=>previous.remove())
+ }
+ motion(current,[{opacity:0,transform:'scale(.985)'},{opacity:1,transform:'none'}],430)
 }
 async function dismiss(){
  if(closing)return
