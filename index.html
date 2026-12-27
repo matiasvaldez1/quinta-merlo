@@ -1,17 +1,37 @@
 <!doctype html><html lang="es-AR"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>La Quinta · Merlo</title>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px;scrollbar-gutter:stable}body{background:#f8f5ec;color:#33432f;margin:0;font:16px/1.55 Arial}button,a{color:inherit;font:inherit;background:none;border:none;padding:0;cursor:pointer;text-decoration:none}button{display:block}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between}header{position:sticky;top:0;z-index:2;background:#f8f5ecf5;padding:14px 5%;backdrop-filter:blur(10px)}nav{gap:4vw;font-size:15px}nav a{position:relative}nav a:after{content:'';position:absolute;bottom:-4px;left:0;width:100%;height:1px;background:currentColor;transform:scaleX(0);transition:transform .35s}nav a:hover:after,nav a:focus-visible:after{transform:scaleX(1)}svg{display:block}
-main{padding:0 5%;margin:auto;max-width:1600px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}.tile{text-align:left;font:21px Georgia}.tile div{overflow:hidden;position:relative;aspect-ratio:4/5}.tile:first-child{grid-column:span 2}.tile:first-child div{aspect-ratio:1.62}.tile img{width:100%;height:100%;object-fit:cover;transition:transform .95s cubic-bezier(.2,.6,.2,1)}.tile span{display:block;margin:10px 0}.tile b{position:absolute;bottom:12px;left:12px;color:white;background:#17231699;font:12px Arial;padding:8px 12px;border-radius:20px}
+main{padding:0 5%;margin:auto;max-width:1600px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}.tile{text-align:left;font:21px Georgia}.tile div{overflow:hidden;position:relative;aspect-ratio:4/5}.tile img{width:100%;height:100%;object-fit:cover;transition:transform .95s cubic-bezier(.2,.6,.2,1)}.tile span{display:block;margin:10px 0}.tile b{position:absolute;bottom:12px;left:12px;color:white;background:#17231699;font:12px Arial;padding:8px 12px;border-radius:20px}
 @media(hover:hover){.tile:hover img{transform:scale(1.045)}}
 section{padding:7% 8%;display:grid;grid-template-columns:1fr 1.25fr;gap:7%}.tint{background:#eaeadd}h2{font:normal clamp(36px,4.2vw,74px)/1.04 Georgia;letter-spacing:-.04em;margin:10px 0 28px}.line{border-top:1px solid #33432f45;padding:16px 0}.price{font:28px Georgia}.row{gap:16px}.rules p{margin:0 0 10px}.rules b{display:block}small{font:11px Arial;letter-spacing:.11em;text-transform:uppercase}.cta{display:inline-block;border-bottom:1px solid;padding:5px 0}iframe{border:0;width:100%;height:330px}
 html:has(dialog[open]){overflow:hidden}
 dialog{background:#151a14;color:#faf8f0;border:0;padding:0;margin:0;max-width:none;max-height:none;width:100%;height:100%;overflow:hidden}dialog::backdrop{background:transparent}dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}dialog .row,footer{padding:10px 3%}dialog button{font:28px Georgia;min-width:46px;height:46px;border-radius:50%}dialog button:hover{background:#ffffff18}dialog span{font:21px Georgia;margin-right:auto}article{overflow:hidden;display:grid;place-items:center;position:relative}article img,article video{display:block;width:100%;height:100%;object-fit:contain;position:absolute}article img{touch-action:none;user-select:none;cursor:zoom-in}article img.large{cursor:grab}article img.large:active{cursor:grabbing}
-@media(max-width:760px){header{padding:10px 4%}nav{font-size:13px;gap:4.5vw}svg{width:49px}main{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 9px;padding:0 4%}.tile:last-child{grid-column:span 2}.tile:last-child div{aspect-ratio:1.65}.tile:first-child div{aspect-ratio:1.65}.tile{font-size:17px}.tile b{bottom:8px;left:8px}section{display:block;padding:40px 6%}.price{font-size:23px}iframe{margin-top:25px}dialog span{font-size:18px}}
+@media(max-width:760px){header{padding:10px 4%}nav{font-size:13px;gap:4.5vw}svg{width:49px}main{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 9px;padding:0 4%}.tile{font-size:17px}.tile b{bottom:8px;left:8px}section{display:block;padding:40px 6%}.price{font-size:23px}iframe{margin-top:25px}dialog span{font-size:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-ul{padding-left:1.2em}li{margin-bottom:12px}section h2{font-size:clamp(29px,3vw,48px);line-height:1.15;text-wrap:balance}#precios h2{font-size:clamp(25px,2.6vw,43px)}</style>
+ul{padding-left:1.2em}li{margin-bottom:12px}section h2{font-size:clamp(29px,3vw,48px);line-height:1.15;text-wrap:balance}#precios h2{font-size:clamp(25px,2.6vw,43px)}
+.walk{grid-column:2;grid-row:1;min-width:0}
+.walk video{display:block;width:100%;height:min(48vw,calc(100svh - 158px),850px);object-fit:contain;background:#192018}
+.walk video:fullscreen{height:100%;background:black}
+.walk label{display:flex;align-items:center;justify-content:space-between;margin:10px 0;font:21px Georgia}
+.walk select{color:inherit;background:transparent;border:1px solid #33432f55;border-radius:24px;padding:6px 10px;font:14px Arial;cursor:pointer}
+@media(min-width:761px){
+main{grid-template-columns:1fr min(22.19vw,calc((100svh - 158px)*.46226),393px) 1fr}
+.tile:nth-child(2) div,.tile:nth-child(3) div{height:min(48vw,calc(100svh - 158px),850px);aspect-ratio:auto}
+.tile:nth-child(2) img{object-position:43% center}
+.tile:nth-child(n+4) div{height:min(34vw,525px);aspect-ratio:auto}
+}
+@media(max-width:760px){
+.walk{grid-column:1/-1}.walk video{height:min(199vw,calc(100svh - 146px));width:auto;max-width:100%;margin:auto;aspect-ratio:392/848}
+.walk label{font-size:18px;margin:8px 0}.walk video:fullscreen{width:100%;height:100%}
+}
+</style>
 <header><a href="#album" aria-label="Volver al álbum"><svg viewBox="0 0 70 48" width="66" height="46" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><circle cx="46" cy="10" r="5"/><path d="M17 24 33 11l17 13M22 21v12h23V21M30 33V23h6v10M11 33V20m0-14C7 12 2 28 11 28S15 12 11 6Zm46 27V21m0-9c-5 9-7 17 0 17s5-8 0-17ZM5 33h58M9 38q6-3 12 0t12 0 12 0 12 0M18 43q6-3 12 0t12 0 12 0"/></svg></a>
 <nav><a href="#precios">Precios</a><a href="#reglas">Reglas</a><a href="#mapa">Dónde queda</a></nav></header>
-<main id="album" aria-label="Álbum de la quinta"></main>
+<main id="album" aria-label="Álbum de la quinta">
+<div class="walk">
+<video id="walk" muted playsinline controls preload="metadata" poster="media/63.jpg" src="media/recorrido.mp4" aria-label="Recorrido por la quinta"></video>
+<label>Recorrido<select id="speed" aria-label="Velocidad del recorrido"><option value="1">1×</option><option value="1.5" selected>1,5×</option><option value="1.75">1,75×</option></select></label>
+</div></main>
 <section id="precios" class="tint"><h2>🏡 ALQUILER DE QUINTA – INFO Y TARIFAS</h2><div>
 <p>📍 <b>Ubicación:</b> San Antonio del Camino y Donofrio, Merlo (a solo 5 minutos del centro de Rafael Castillo). 🕙 <b>Horario:</b> Ingreso a las 10:00 hs / Egreso a las 19:00 hs.</p>
 <p>💰 <b>Tarifas (base hasta 25 personas):</b></p>
@@ -37,7 +57,22 @@ const files={"63": "media/63.jpg", "77": "media/77.jpg", "6509": "media/6509.jpg
 
 const order=[0,2,1,3,4,5,6,7], stage=$('article'), zoom=$('#zoom'), reduced=matchMedia('(prefers-reduced-motion:reduce)')
 const motion=(el,frames,d=420)=>el.animate(frames,{duration:reduced.matches?0:d,easing:'cubic-bezier(.22,.68,.24,1)'})
-$('main').innerHTML=order.map((i,j)=>'<button class="tile" onclick="show('+j+')"><div>'+img(i)+(items[i][2]?'<b>▶ &nbsp;'+(i===1?9:7)+' s</b>':'')+'</div>'+'<span>'+items[i][1]+'</span>'+'</button>').join('')
+$('main').insertAdjacentHTML('beforeend',order.map((i,j)=>'<button class="tile" onclick="show('+j+')"><div>'+img(i)+(items[i][2]?'<b>▶ &nbsp;'+(i===1?9:7)+' s</b>':'')+'</div>'+'<span>'+items[i][1]+'</span>'+'</button>').join(''))
+const walk=$('#walk'),speed=$('#speed')
+function changeSpeed(){
+ walk.defaultPlaybackRate=walk.playbackRate=Number(speed.value)
+}
+speed.onchange=changeSpeed
+changeSpeed()
+walk.onratechange=()=>{
+ const rate=String(walk.playbackRate)
+ if(!Array.from(speed.options).some(o=>o.value===rate))speed.add(new Option(rate.replace('.',',')+'×',rate))
+ speed.value=rate
+}
+if(!reduced.matches)walk.play().catch(()=>{})
+new IntersectionObserver(([entry])=>{
+ if(!entry.isIntersecting&&!document.fullscreenElement&&!walk.webkitDisplayingFullscreen)walk.pause()
+}).observe(walk)
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
  if(e.isIntersecting){motion(e.target,[{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],650);observer.unobserve(e.target)}
 }))
@@ -88,6 +123,7 @@ function gestures(el){
  el.onpointercancel=()=>points.clear()
 }
 function show(j){
+ walk.pause()
  if(closing)return
  pos=(j+8)%8
  const i=order[pos],[f,title,v]=items[i],opening=!dlg.open
